@@ -4,12 +4,12 @@ requires = []
 
 [tool.black]
 line-length = 100
-target-version = ["py312"]
+target-version = ["py313"]
 extend-exclude = '(docs/_build|legacy|\.git|build|dist)'
 
 [tool.ruff]
 line-length = 100
-target-version = "py312"
+target-version = "py313"
 select = ["E","F","I","B","UP","SIM"]
 exclude = ["docs/_build","legacy","build","dist"]
 

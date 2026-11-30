@@ -60,6 +60,7 @@ def test_compilation_retains_pins_and_constrains_test_dependencies(locks, tmp_pa
 
     def run(command, **options):
         assert command[:4] == ["mise", "exec", "--", "uv"]
+        assert command[command.index("--python-version") + 1] == "3.13"
         assert "--generate-hashes" in command
         assert command[-2:] == ["--constraint", str(constraint)]
         assert output.read_text() == "old\n"

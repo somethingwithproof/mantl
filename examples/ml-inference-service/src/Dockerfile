@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Multi-stage build for ML inference service
-# Official Python 3.12.12 runtime; NumPy 2.5 requires Python >= 3.12.
-FROM python@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c AS builder
+# Official Python 3.13.18 runtime; NumPy 2.5 requires Python >= 3.12.
+FROM python@sha256:f25cbd3f7c73c28bdcab476c93c93a2ec90970a8f5b8a7810533654207822390 AS builder
 
 WORKDIR /build
 
@@ -10,7 +10,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --only-binary :all: --require-hashes --user -r requirements.txt
 
 # Final stage
-FROM python@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c
+FROM python@sha256:f25cbd3f7c73c28bdcab476c93c93a2ec90970a8f5b8a7810533654207822390
 
 # Create non-root user
 RUN groupadd -r mluser && useradd -r -g mluser -u 1000 mluser

@@ -46,7 +46,7 @@ def compile_lock(root, target, output, constraint=None):
         "--default-index",
         "https://pypi.org/simple",
         "--python-version",
-        "3.12",
+        "3.13",
         "--python-platform",
         "x86_64-unknown-linux-gnu",
         "--generate-hashes",

@@ -211,7 +211,7 @@ See `.github/workflows/ci.yml` for CI configuration.
 
 ### CI Test Matrix
 
-- Python 3.12
+- Python 3.13
 - Ubuntu latest
 - All test categories (unit, integration with mocks)
 

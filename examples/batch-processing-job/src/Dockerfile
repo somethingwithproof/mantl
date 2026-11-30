@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
-# Python 3.12.12; install only verified wheels from the resolved dependency lock.
-FROM python@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c
+# Python 3.13.18; install only verified wheels from the resolved dependency lock.
+FROM python@sha256:f25cbd3f7c73c28bdcab476c93c93a2ec90970a8f5b8a7810533654207822390
 ENV PYTHONDONTWRITEBYTECODE=1
 RUN groupadd -r batchuser && useradd -r -g batchuser -u 1000 batchuser
 WORKDIR /app

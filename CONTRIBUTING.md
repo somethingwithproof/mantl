@@ -15,7 +15,7 @@ mise install
 ```
 
 Select and run runtimes through [mise](https://mise.jdx.dev/).
-[mise.toml](mise.toml) pins Go 1.26.7, Python 3.12.12, Terraform, and validation/release
+[mise.toml](mise.toml) pins Go 1.26.7, Python 3.13.18, Terraform, and validation/release
 tools; [go.mod](go.mod) declares the Go 1.26.1 minimum. These tool pins are not a
 claim that every target cloud supports the pinned kubectl Kubernetes version.
 
@@ -79,7 +79,7 @@ mise exec -- python -m ci.lock_python_dependencies
 mise exec -- python -m ci.lock_python_dependencies --check
 ```
 
-The resolver uses pinned uv, Python 3.12, Linux x86_64 resolution, hashes, binary-only
+The resolver uses pinned uv, Python 3.13, Linux x86_64 resolution, hashes, binary-only
 packages, and existing transitive pins. Root constraints feed the test lock.
 Review all changed locks, including examples; regeneration contacts the package
 index. Never use an unpinned `pip install -U` as the documented setup path.
