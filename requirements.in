@@ -11,7 +11,7 @@ Sphinx==9.1.1
 
 # Configuration Management
 # Change concurrently with the required ansible version in sample.yml
-ansible==14.6.0
+ansible==15.0.0
 ansible-lint==26.11.0
 
 # Utilities
