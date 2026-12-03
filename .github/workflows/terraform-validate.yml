@@ -96,7 +96,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Scan infrastructure (existing findings informational)
-        uses: bridgecrewio/checkov-action@3f0caf0c3aa9f56ade6b49f6e60b63aaeafb75a3
+        uses: bridgecrewio/checkov-action@83b08f51b20950f791f5caadcc92e336b371eb12
         with:
           directory: infra/terraform/
           framework: terraform
@@ -113,6 +113,6 @@ jobs:
           retention-days: 14
       - name: Publish SARIF when enabled
         if: always() && vars.ENABLE_CODE_SCANNING_SARIF == 'true' && github.event.pull_request.head.repo.fork != true
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea
         with:
           sarif_file: checkov-results.sarif
