@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Multi-stage build for static website
 # Official nginx:1.31-alpine image, pinned to its multi-platform digest.
-FROM nginx@sha256:165ddde8751e75a1c907d24ef10d9f6deb08b57e0fe56caf67512486aff76d82
+FROM nginx@sha256:6a3df739b6312289e87d70947d900669c1b3087474ece5814b9c01bbf2e6dde3
 
 # Remove default nginx config
 RUN rm /etc/nginx/conf.d/default.conf && \
