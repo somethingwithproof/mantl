@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Keep mise's binary update separate from the Debian development environment.
-FROM ghcr.io/jdx/mise@sha256:73f5e8ef98aa76ca8442309cbb301100372d9f187c3643a737138ca8601dfacf AS mise
+FROM ghcr.io/jdx/mise@sha256:afb28a46627138fce24ecdb91bf0747ace1f2b23285c2fa3a4d1c2d537036b50 AS mise
 FROM debian@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
 COPY --from=mise /usr/local/bin/mise /usr/local/bin/mise
 
