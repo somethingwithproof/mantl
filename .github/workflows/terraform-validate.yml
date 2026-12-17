@@ -96,7 +96,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Scan infrastructure (existing findings informational)
-        uses: bridgecrewio/checkov-action@6af769058023f4615614ef5304e7c909e8937bda
+        uses: bridgecrewio/checkov-action@fbad74212186c2f7e34d7c9ca11520926da12d14
         with:
           directory: infra/terraform/
           framework: terraform
