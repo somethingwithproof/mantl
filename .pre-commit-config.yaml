@@ -50,7 +50,7 @@ repos:
 
   # Python formatting
   - repo: https://github.com/psf/black
-    rev: 26.10.1
+    rev: 26.12.0
     hooks:
       - id: black
         args: ["--line-length=100"]
@@ -86,7 +86,7 @@ repos:
 
   # Terraform
   - repo: https://github.com/antonbabenko/pre-commit-terraform
-    rev: v1.109.5
+    rev: v1.109.6
     hooks:
       - id: terraform_fmt
       - id: terraform_validate
