@@ -22,7 +22,7 @@ only documentation. ADR 009 records the ownership and test-scope rules.
 | release.yml | Exact-tag archives/deb/rpm, multiarchitecture image, content, SBOMs and signatures | Reusable, published release, manual |
 | slsa-provenance.yml | Generated artifact provenance for the release | Reusable |
 | control-bundle.yml | Independently versioned, signed immutable control content | Manual on main |
-| dependabot-auto-merge.yml | Native protected auto-merge for Dependabot PRs | Dependabot metadata events, hourly, manual |
+| dependabot-auto-merge.yml | Native protected auto-merge for Dependabot PRs, and CI for main when such a merge started none | Hourly, manual |
 | auto-request-reviewers.yml | Request reviews from non-author assignees without checking out PR code | PR metadata events, manual |
 | runner-reaper.yml | Legacy tagged orphan-runner cleanup on GitHub-hosted infrastructure | Manual |
 | digitalocean-runner-smoke.yml | Dedicated single-job runner prerequisites, mise and Docker validation | Relevant same-repository PR, manual |

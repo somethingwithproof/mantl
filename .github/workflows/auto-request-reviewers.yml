@@ -3,7 +3,8 @@
 # yamllint disable rule:line-length
 name: Auto-request reviews from assignees
 'on':
-  pull_request_target:
+  # GitHub blocks pull_request_target on public repositories by default.
+  pull_request:
     types:
       - assigned
       - opened
