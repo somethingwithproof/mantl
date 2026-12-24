@@ -75,8 +75,7 @@ def test_release_identity_matches_provenance_source(tmp_path, ref, sha_matches, 
 @pytest.mark.parametrize("scenario", ["race", "denied", "closed", "churn", "major"])
 def test_dependabot_sweep_continues_after_first_pr_failure(tmp_path, scenario):
     gh = tmp_path / "gh"
-    gh.write_text(
-        """#!/bin/bash
+    gh.write_text("""#!/bin/bash
 set -eu
 case "$2" in
   list) printf '1 old\n2 stable\n' ;;
@@ -98,8 +97,7 @@ case "$2" in
       major) echo '{"state":"OPEN","isDraft":false,"headRefOid":"old"}' ;;
     esac ;;
 esac
-"""
-    )
+""")
     gh.chmod(0o755)
     calls = tmp_path / "calls"
     script = workflow_script(
@@ -129,8 +127,7 @@ esac
 @pytest.mark.parametrize(("runs", "started"), [("0", True), ("1", False), ("", False)])
 def test_untested_main_gets_ci(tmp_path, runs, started):
     gh = tmp_path / "gh"
-    gh.write_text(
-        """#!/usr/bin/env bash
+    gh.write_text("""#!/usr/bin/env bash
 case "$1 $2" in
   "api repos/owner/repo/commits/main") echo abc123 ;;
   "api repos/owner/repo/actions/workflows/ci.yml/runs?head_sha=abc123&per_page=1")
@@ -139,8 +136,7 @@ case "$1 $2" in
   "workflow run") echo "$*" >> "$CALLS" ;;
   *) exit 2 ;;
 esac
-"""
-    )
+""")
     gh.chmod(0o755)
     calls = tmp_path / "calls"
     script = workflow_script(
