@@ -11,16 +11,16 @@ Sphinx==9.1.1
 
 # Configuration Management
 # Change concurrently with the required ansible version in sample.yml
-ansible==14.6.0
+ansible==14.7.0
 ansible-lint==26.11.1
 
 # Utilities
 netaddr==1.3.0
-PyYAML==6.0.4
+PyYAML==6.0.5
 
 # Development Tools
 pre-commit==4.7.0
-black==26.10.1
-ruff==0.17.6
+black==26.12.0
+ruff==0.17.7
 yamllint==1.38.0
 mypy==2.4.1
