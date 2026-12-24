@@ -124,3 +124,39 @@ esac
     assert all("--auto --squash --match-head-commit" in command for command in commands)
     assert len(commands) == {"race": 3, "denied": 2, "closed": 2, "churn": 4, "major": 1}[scenario]
     assert (result.returncode == 0) == (scenario in {"race", "closed", "major"})
+
+
+@pytest.mark.parametrize(("runs", "started"), [("0", True), ("1", False), ("", False)])
+def test_untested_main_gets_ci(tmp_path, runs, started):
+    gh = tmp_path / "gh"
+    gh.write_text(
+        """#!/usr/bin/env bash
+case "$1 $2" in
+  "api repos/owner/repo/commits/main") echo abc123 ;;
+  "api repos/owner/repo/actions/workflows/ci.yml/runs?head_sha=abc123&per_page=1")
+    test -n "$RUNS" || exit 1
+    echo "$RUNS" ;;
+  "workflow run") echo "$*" >> "$CALLS" ;;
+  *) exit 2 ;;
+esac
+"""
+    )
+    gh.chmod(0o755)
+    calls = tmp_path / "calls"
+    script = workflow_script(
+        "dependabot-auto-merge.yml", "merge", "Start CI for an untested main branch"
+    )
+    result = subprocess.run(
+        ["bash", "-c", script],
+        env={
+            **os.environ,
+            "PATH": f"{tmp_path}:{os.environ['PATH']}",
+            "GITHUB_REPOSITORY": "owner/repo",
+            "CALLS": str(calls),
+            "RUNS": runs,
+        },
+        check=False,
+    )
+    assert calls.exists() == started
+    # A failed lookup must not look like a tested commit.
+    assert (result.returncode == 0) == (runs != "")
