@@ -109,14 +109,14 @@ spec:
     security: true
   gitops:
     repository: https://github.com/somethingwithproof/mantl.git
-    revision: v0.5.0
+    revision: v0.6.0
     tenantPath: tenants/team-dev
   tenants:
     - name: payments
       admins: [payments-admin@example.com]
 ```
 
-With v0.5.0, `mantl plan platform.yaml` generates six files:
+With v0.6.0, `mantl plan platform.yaml` generates six files:
 
 ```text
 .mantl/build/
@@ -145,7 +145,7 @@ that enforces NetworkPolicy. See [specification and outputs](docs/platform-plann
 
 ## Getting started
 
-This guide targets [v0.5.0](https://github.com/somethingwithproof/mantl/releases/tag/v0.5.0).
+This guide targets [v0.6.0](https://github.com/somethingwithproof/mantl/releases/tag/v0.6.0).
 Downloadable CLI archives cover Linux/macOS on amd64/arm64; Linux also has DEB/RPM
 packages. Go, cloud credentials, Terraform, and a cluster are unnecessary for `plan`.
 
@@ -165,32 +165,29 @@ The result is local configuration to review. Nothing has been provisioned or app
 Continue with [bootstrap prerequisites](docs/quickstart-platform.md#deployment-is-a-separate-step)
 only when you have supplied environment-specific settings and understand the changes.
 
-**Review before deployment:** Current source requires `apply --plan`. Save an
-inventory, review it, then apply that file. Apply stops before preflight when
-the inventory is missing or does not match. Argo CD v3.5.3 is installed from
-the vendored `deploy/argocd/install.yaml` after a digest check, not fetched
-during apply. v0.5.0 supports offline plan previews, saved inventories,
-comparisons, and optional `apply --plan` verification; those flags are absent
-from v0.4.0. Follow the [planning guide](docs/platform-planning.md#preview-and-inventory)
+**Review before deployment:** `apply` requires `--plan`. Save an inventory,
+review it, then apply that file. Apply stops before preflight when the
+inventory is missing or does not match. Argo CD v3.5.3 is installed from the
+vendored `deploy/argocd/install.yaml` after a digest check, not fetched during
+apply. Follow the [planning guide](docs/platform-planning.md#preview-and-inventory)
 to review the generated inputs before applying them.
 
-Current source also adds `mantl plan verify` for saved artifact integrity checks
-and `mantl plan diff` for comparing two saved inventories without their original
-specs. Both run offline, support JSON reports and leave files unchanged; diff
-offers a CI change gate. These commands are not in the published v0.5.0 CLI.
+`mantl plan verify` checks the integrity of saved artifacts and `mantl plan diff`
+compares two saved inventories without their original specs. Both run offline,
+support JSON reports and leave files unchanged; diff offers a CI change gate.
 See [offline saved-plan review](docs/platform-planning.md#review-saved-artifacts-offline).
 
-Current source also adds `mantl status wait` to poll the generated applications
-until they are synced and healthy, with configurable query and overall deadlines and a
-final JSON report for deployment gates. It performs read-only observations and
-does not assess compliance or provision resources. See [waiting for application
+`mantl status wait` polls the generated applications until they are synced and
+healthy, with configurable query and overall deadlines and a final JSON report
+for deployment gates. It performs read-only observations and does not assess
+compliance or provision resources. See [waiting for application
 health](docs/platform-status.md#wait-for-application-health).
 
 ## Capabilities and maturity
 
 | Area | What exists | Maturity / validation boundary |
 | --- | --- | --- |
-| Configuration compiler | Strict spec parsing; Terraform variables; feature Applications; tenant RBAC, quotas, limits, isolation; previews, saved inventories and comparisons | Available in v0.5.0; offline generation tested. Compiler inventories describe generated configuration, not infrastructure resource changes. |
+| Configuration compiler | Strict spec parsing; Terraform variables; feature Applications; tenant RBAC, quotas, limits, isolation; previews, saved inventories and comparisons | Available since v0.5.0; offline generation tested. Compiler inventories describe generated configuration, not infrastructure resource changes. |
 | Bootstrap and observation | OpenTofu/Terraform invocation, kind path, pinned ArgoCD installation; reviewed-input verification; scoped `status` JSON and application gate | Beta. Local tests cover preflight and scoped convergence. Application health is distinct from compliance; bootstrap success is not cloud acceptance. |
 | AWS EKS, GCP GKE, Azure AKS | Blueprints and a common static hardening contract | Static validation exists; deployment, identity, upgrade, audit delivery, and recovery acceptance remain unestablished. |
 | Other providers | DOKS, LKE, OKE, IKS, and OpenStack assets/parser options | Experimental; assets do not establish a working deployment path. |
