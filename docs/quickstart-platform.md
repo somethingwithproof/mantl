@@ -2,7 +2,7 @@
 # Getting started with Mantl
 
 Start by generating reviewable configuration offline. The commands below target
-release **v0.5.0**. This workflow needs no cloud account,
+release **v0.6.0**. This workflow needs no cloud account,
 Kubernetes cluster, Terraform/OpenTofu, Docker, or Go.
 
 ## Install a verified release
@@ -10,16 +10,16 @@ Kubernetes cluster, Terraform/OpenTofu, Docker, or Go.
 Prerequisites: a shell, `tar`, [GitHub CLI](https://cli.github.com/) (`gh`) for download,
 [Cosign](https://github.com/sigstore/cosign) (the repository pins 3.1.3), and
 `sha256sum` on Linux or `shasum` on macOS. A browser can download the same assets
-from [the release page](https://github.com/somethingwithproof/mantl/releases/tag/v0.5.0)
+from [the release page](https://github.com/somethingwithproof/mantl/releases/tag/v0.6.0)
 if `gh` is unavailable. Keep the complete set together for the checksum command.
 
 Create a new directory, download all attached release assets, and authenticate
 `checksums.txt` **before** using it:
 
 ```sh
-mkdir mantl-v0.5.0
-cd mantl-v0.5.0
-gh release download v0.5.0 --repo somethingwithproof/mantl
+mkdir mantl-v0.6.0
+cd mantl-v0.6.0
+gh release download v0.6.0 --repo somethingwithproof/mantl
 cosign verify-blob checksums.txt --bundle checksums.sigstore.json \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   --certificate-identity https://github.com/somethingwithproof/mantl/.github/workflows/release.yml@refs/heads/main
@@ -40,18 +40,18 @@ Compare that commit with the source tag and provenance. See [release verificatio
 SBOMs (software bills of materials), container identities, and package details.
 
 Select the archive matching your OS/architecture:
-`mantl_0.5.0_linux_amd64.tar.gz`, `mantl_0.5.0_linux_arm64.tar.gz`,
-`mantl_0.5.0_darwin_amd64.tar.gz`, or `mantl_0.5.0_darwin_arm64.tar.gz`.
+`mantl_0.6.0_linux_amd64.tar.gz`, `mantl_0.6.0_linux_arm64.tar.gz`,
+`mantl_0.6.0_darwin_amd64.tar.gz`, or `mantl_0.6.0_darwin_arm64.tar.gz`.
 `uname -s` and `uname -m` identify the host; `x86_64` means amd64 and
 `aarch64`/Apple `arm64` means arm64. For example, on Apple Silicon:
 
 ```sh
 mkdir cli
-tar -xzf mantl_0.5.0_darwin_arm64.tar.gz -C cli
+tar -xzf mantl_0.6.0_darwin_arm64.tar.gz -C cli
 ./cli/mantl --version
 ```
 
-Replace that filename on other hosts. Expected version: `0.5.0`, with the commit
+Replace that filename on other hosts. Expected version: `0.6.0`, with the commit
 matching `release-identity.json`. You can keep using `./cli/mantl`, place it in a directory on your PATH, or
 install a verified Linux DEB/RPM through your distribution's package manager.
 There is no Windows CLI asset.
@@ -78,7 +78,7 @@ compliance, contact Kubernetes, or run Terraform.
 For more examples, obtain the **matching tagged source checkout** explicitly:
 
 ```sh
-git clone --branch v0.5.0 --depth 1 https://github.com/somethingwithproof/mantl.git mantl-source
+git clone --branch v0.6.0 --depth 1 https://github.com/somethingwithproof/mantl.git mantl-source
 ./cli/mantl plan mantl-source/examples/mantl-spec.yaml
 ```
 
@@ -89,7 +89,7 @@ for file replacement behavior and spec fields.
 
 ## Preview and review before deployment
 
-The v0.5.0 CLI supports plan previews, JSON inventories, saved-plan comparisons,
+The v0.6.0 CLI supports plan previews, JSON inventories, saved-plan comparisons,
 and reviewed `apply --plan` with preflight and scoped convergence. Try the offline
 preview against the file you saved above:
 
@@ -103,7 +103,7 @@ flags**. A compiler plan is not an infrastructure resource-change plan.
 
 ## Deployment is a separate step
 
-The v0.5.0 `apply` creates resources and modifies a cluster. Current source requires
+The v0.6.0 `apply` creates resources and modifies a cluster. It requires
 a saved Mantl inventory via `--plan` before it runs Terraform/OpenTofu apply. That
 inventory is not a Terraform resource plan. Apply installs Argo CD from the vendored
 v3.5.3 manifest, submits the generated Applications, and polls reported application
@@ -115,7 +115,7 @@ long-lived evidence-retention costs.
 
 Before cloud bootstrap you must:
 
-1. Verify and extract `mantl-platform_v0.5.0.tar.gz` into a source directory. Its
+1. Verify and extract `mantl-platform_v0.6.0.tar.gz` into a source directory. Its
    `infra/terraform/blueprints` supplies configurations; generated variables alone
    cannot provision a cluster. Review the selected blueprint's required variables,
    provider identity, private connectivity, state/backend configuration, and costs.
